@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<style>
+    body {
+        font-family: Arial;
+        background: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .box {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        width: 300px;
+        text-align: center;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    input {
+        width: 90%;
+        padding: 10px;
+        margin: 10px 0;
+    }
+    button {
+        width: 95%;
+        padding: 10px;
+        background: #0a2540;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+        margin-top: 10px;
+    }
+    .error {
+        color: red;
+        margin-top: 5px;
+    }
+    a { color: #0a2540; }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Login</h2>
+
+    <input type="text" id="login-user" placeholder="Benutzername">
+    <input type="password" id="login-pass" placeholder="Passwort">
+
+    <button id="login-btn">Einloggen</button>
+    <p class="error" id="error"></p>
+
+    <p>Noch kein Konto? <a href="register.html">Registrieren</a></p>
+</div>
+
+<script>
+document.getElementById("login-btn").onclick = function () {
+
+    let u = document.getElementById("login-user").value.trim();
+    let p = document.getElementById("login-pass").value.trim();
+
+    let savedU = localStorage.getItem("demo_username");
+    let savedP = localStorage.getItem("demo_password");
+
+    if (u === savedU && p === savedP) {
+        // Login merken
+        localStorage.setItem("demo_loggedin", "yes");
+
+        // Weiterleitung
+        window.location.href = "Selbst 1.html";
+    } else {
+        document.getElementById("error").innerText = "Benutzername oder Passwort falsch!";
+    }
+};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+style
+        body{
+            margin: 0%;
+            font-family: "Roboto Slab", serif;
+            font-optical-sizing: auto;
+            font-weight: weight;
+            font-style: normal;
+        }
+        
+        .header-links {
+            font-size: 30px;
+            color: white;
+            text-decoration: none;
+            margin-left: 32px;
+        }
+
+        .header-links:hover {
+            text-decoration: underline;
+        }
+
+        .Produkt-bilder {
+            width: 400px;
+            height: auto;
+            top: 32px;
+        }
+
+        h1 {
+            font-size: 45px;
+        }
+
+        .auswahlfelder {
+            font-size: 20px;
+        }
+
+        .Kasse, .Warenkorb {
+            text-decoration: none;
+            font-size: 30px;
+            color: #ffffff;
+            background-image: linear-gradient(60deg, rgb(128, 0, 32), rgb(10, 37, 64));
+            padding: 20px 45px;
+            border: none;
+            border-radius: 20px;
+            right: 32px;
+        }
+        
+        #Farbe, #Größe {
+            text-decoration: none;
+            font-size: 30px;
+            color: #ffffff;
+            background-image: linear-gradient(60deg, rgb(128, 0, 32), rgb(10, 37, 64));
+            padding: 20px 45px;
+            border: none;
+            border-radius: 20px;
+            right: 32px;
+        }
+
+        .option {
+            color: black;
+            font-family: inherit;
+            border-radius: 20px;
+        }
+
+        .produkte {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin: 32px;
+            gap: 40px;
+        }
+
+        .auswahlfelder {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }

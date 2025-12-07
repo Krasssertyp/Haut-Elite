@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Registrieren</title>
+<style>
+    body {
+        font-family: Arial;
+        background: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .box {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        width: 300px;
+        text-align: center;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    input {
+        width: 90%;
+        padding: 10px;
+        margin: 10px 0;
+    }
+    button {
+        width: 95%;
+        padding: 10px;
+        background: #800020;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+        margin-top: 10px;
+    }
+    .error {
+        color: red;
+        margin-top: 5px;
+    }
+    a { color: #800020; }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Konto erstellen</h2>
+
+    <input type="text" id="new-user" placeholder="Benutzername">
+    <input type="password" id="new-pass" placeholder="Passwort">
+    <input type="password" id="new-pass2" placeholder="Passwort bestätigen">
+
+    <button id="register-btn">Registrieren</button>
+    <p class="error" id="error"></p>
+
+    <p>Schon ein Konto? <a href="login.html">Anmelden</a></p>
+</div>
+
+<script>
+document.getElementById("register-btn").onclick = function () {
+
+    let u = document.getElementById("new-user").value.trim();
+    let p1 = document.getElementById("new-pass").value.trim();
+    let p2 = document.getElementById("new-pass2").value.trim();
+
+    // Felder leer?
+    if (!u || !p1 || !p2) {
+        document.getElementById("error").innerText = "Bitte fülle alle Felder aus!";
+        return;
+    }
+
+    // Passwort gleich?
+    if (p1 !== p2) {
+        document.getElementById("error").innerText = "Passwörter stimmen nicht überein!";
+        return;
+    }
+
+    // Mindestlänge
+    if (p1.length < 6) {
+        document.getElementById("error").innerText = "Passwort muss mindestens 6 Zeichen haben!";
+        return;
+    }
+
+    // Speichern
+    localStorage.setItem("demo_username", u);
+    localStorage.setItem("demo_password", p1);
+
+    alert("Konto erstellt! Bitte melde dich jetzt an.");
+    window.location.href = "login.html";
+};
+</script>
+
+</body>
+</html>

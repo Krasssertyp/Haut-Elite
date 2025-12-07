@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titelsite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ka.css">
+    <script src="projekt.js"></script>
+</head>
+<body>
+    <img class="startbild" src="imgs/startbild.png" alt="">
+    <div class="container">
+        <img src="imgs/logo.jpeg" width="150px" height="150px">
+        <div>
+           <a class="header-links" href="">Kollektionen</a>
+           <a class="header-links" href="">Kontakt</a>
+           <a class="header-links" href="">Profil</a>
+           <button class="header-links button" onclick="logout()">Logout</button>
+        </div>
+    </div>
+    <h1 class="headline">Cyber Monday <span class="burgund">50%Off!!</span></h1>
+    <h2>Herren-Kollektion</h2>
+    
+        <p class="produktbeschreibung">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quaerat quasi enim molestiae laudantium modi, ratione quisquam. Nam ea deleniti laborum maiores voluptate sit veniam aperiam labore repellendus. At, debitis tempora. Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut est voluptatum libero. At sit ut nemo exercitationem amet eos eaque totam ea quidem aspernatur ipsam veritatis, maxime corporis dicta repudiandae. Lorem ipsum dolor sit, amet consectetur adipisicing elit. Vero doloremque velit eum consequuntur corrupti quidem sapiente saepe eius, rem facilis sed modi explicabo itaque aliquid? Magni facilis ex aliquid error!</p>
+        
+    <div class="Herren-Kollektion1">
+        <a href="Herren.html"><img class="Bilder" src="imgs/Herrenpulli blau.png"></a>
+        <a class="link1" href="Herren.html"><h3>Alpaka Pulli mit Muster</h3></a>
+        <p><del>170€</del>  <sup>109,99€</sup></p>
+    </div>
+    <br>
+    <h2>Damen-Kollektion</h2>
+    <p class="produktbeschreibung">Lorem ipsum dolor sit amet consectetur adipisicing elit. Vel possimus optio, repudiandae omnis voluptatum dolor facilis voluptates officiis? Quos est eveniet obcaecati labore id? Voluptatum, nostrum. Reiciendis quas sit obcaecati?Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam ex ducimus sapiente aliquid assumenda obcaecati fuga perferendis deleniti adipisci eum facilis porro labore vitae architecto ullam, autem non. Perferendis, quo?Lorem ipsum dolor, sit amet consectetur adipisicing elit. Sequi labore aut doloremque iure molestiae unde voluptas, dignissimos officia praesentium non alias numquam eaque dolorem veniam veritatis magni, totam maiores dolores?</p>
+    <div class="Damen-Kollektion">
+        <a href=""><img class="Bilder" src="imgs/damen pulli weis.png"></a>
+        <a class="link1" href=""><h3>Deutscher Kaschmier Strickpulli mit Muster</h3></a>
+        <p><del>170€</del>  <sup>109,99€</sup></p>
+    </div>
+    <br>
+    <h2>Kinder-Kollektion</h2>
+    <p class="produktbeschreibung">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tenetur, neque dicta autem illum voluptate voluptatibus. In, aperiam? Rerum possimus, eum aliquid, voluptatibus veritatis error a deserunt deleniti dolor consectetur voluptatem.Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatibus eveniet vero corrupti maxime ipsum harum sit, dolorem doloremque itaque animi minima recusandae libero, fuga ut distinctio quo dicta quasi non.Lorem ipsum dolor, sit amet consectetur adipisicing elit. Mollitia, quisquam. Neque exercitationem deleniti nobis, modi velit sunt eius similique aut, laborum dolore nisi fugiat, aspernatur nemo? Aliquid quo minus deserunt.</p>
+    <div class="Kinder-Kollektion">
+        <div class="Jungen">
+            <a href=""><img class="Bilder" src="imgs/jungenpulli.png"></a>
+            <a class="link1" href=""><h3>Baumwoll-Kaschmier Halbzipper mit Muster</h3></a>
+            <p><del>172,99€</del>  <sup>109,99€</sup></p>
+        </div>
+        <div class="Mädchen">
+            <a href=""><img class="Bilder" src="imgs/Mädchenkollektion.png"></a>
+            <a class="link1" href=""><h3>Merinokleid mit Kaschmierblazer</h3></a>
+            <p><del>196,99€</del>  <sup>149,99€</sup></p>
+        </div>
+    </div>
+    <div id="cart-button">
+    Cart <span id="cart-count">0</span>
+    </div>
+
+    <div id="cart-window">
+       <h3>Warenkorb</h3>
+       <ul id="cart-items"></ul>
+
+       <button id="checkout-btn"><a class="Kasse" href="">Kasse</a></button>
+       <button id="schließen">Schließen</button>
+    </div>
+    <footer>
+        <div class="Footer">
+            <a class="Impressum" href=""><h5>Impressum</h5></a>
+            <a class="Kontakt" href=""><h5>Kontakt</h5></a>
+            <a class="Datenschutz" href=""><h5>Datenschutz</h5></a>
+        </div>
+    </footer>
+
+    <script src="selbst.js"></script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+style
+        body{
+            margin: 0%;
+            font-family: "Roboto Slab", serif;
+            font-optical-sizing: auto;
+            font-weight: weight;
+            font-style: normal;
+            padding-top: 140px;
+        }
+        
+        .startbild {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            top: 100px;
+            filter: brightness(0.5);
+            left: 0;
+        }
+
+        .container {
+            position: absolute;
+            right: 32px;
+            left: 32px;
+            top: 16px;
+            font-size: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-links {
+            color: #ffffff;
+            text-decoration: none;
+            margin-left: 40px;
+            text-shadow: 5px 10px 5px rgb(0, 0, 0, 0.8);
+        }
+
+        .header-links:hover {
+            text-decoration: underline;
+        }
+
+        .headline {
+            font-size: 80px;
+            color: #ffffff;
+            top: 170px;
+            text-shadow: 5px 10px 5px rgb(0, 0, 0, 0.8);
+            position: absolute;
+            right: 32px;
+            left: 32px;
+            font-size: 80px;
+            display: flex;
+            align-content: center;
+            justify-content: center;
+        }
+
+        .burgund{
+            color: #800020;
+        }
+
+        .description {
+            height: 500px;
+            padding: 30px 100px;
+        }
+
+        .button{
+            font-family: inherit;
+            font-optical-sizing: auto;
+            background-image: linear-gradient(60deg, rgb(128, 0, 32), rgb(10, 37, 64));
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        h2{
+            font-size: 45px;
+        }
+
+        h3{
+            font-size: 30px;
+        }
+
+        .link1 {
+            color: #000000;
+            text-decoration: none;
+        }
+
+        .link1:hover {
+            text-decoration: underline;
+        }
+
+        p {
+            font-size: 20px;
+        }
+
+        .Bilder {
+            width:300px;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .Bilder:hover {
+            transform: scale(1.1);
+            box-shadow: 5px 10px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .dropdown {
+          position: relative;
+          display: inline-block;
+        }
+        
+        .dropdown-content {
+          display: none;
+          position: absolute;
+          min-width: 300px;
+          overflow: hidden;
+        }
+        
+        .dropdown-content a {
+          display: block;
+          color: #ffffff;
+          text-decoration: none;
+          text-shadow: 5px 10px 5px rgb(0, 0, 0, 0.8);
+        }
+        
+        .dropdown-content a:hover {
+          text-decoration: underline;
+        }
+
+        .dropdown:hover .dropdown-content {
+          display: block;
+        }
+
+        .dropdown-btn {
+            color: #ffffff;
+            font-size: 30px;
+        }
+
+        .Kinder-Kollektion {
+            margin-left: 32px;
+        }
+        
+        .Herren-Kollektion1 {
+            margin-left: 32px;
+        }
+
+        .Damen-Kollektion {
+            margin-left: 32px
+        }
+
+        .Datenschutz {
+            text-decoration: none;
+            color: #000000;
+            justify-self: center;
+        }
+
+        .Datenschutz :hover {
+            text-decoration: underline;
+        }
+
+        .Kontakt {
+            text-decoration: none;
+            color: #000000;
+            justify-self: center;
+        }
+
+        .Kontakt :hover {
+            text-decoration: underline;
+        }
+
+        .Impressum {
+            text-decoration: none;
+            color: #000000;
+            justify-self: center;
+        }
+
+        .Impressum :hover {
+            text-decoration: underline;
+        }
+
+        .Kinder-Kollektion {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin: 32px;
+            gap: 40px;
+        }
+
+        .Kinder-Kollektion > div {
+            width: 50%;
+        }
+
+        .Footer {
+            display: flex;
+            height: 300px;
+            justify-content: space-around;
+            background-color: #2d06059e;
+        }
+
+        .produktbeschreibung {
+            padding: 10px 32px;
+        }
+
+        #cart-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #800020;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 22px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        #cart-window {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 250px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            display: none;
+            z-index: 1000;
+        }
+
+        #cart-window h3 {
+            margin-top: 0;
+        }
+
+        #card-window:hover {
+            text-decoration: underline;
+        }
+
+        #cart-items {
+            list-style: none;
+            padding: 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }        
+
+        #checkout-btn {
+            width: 100%;
+            background-image: linear-gradient(60deg, rgb(128, 0, 32), rgb(10, 37, 64));
+            color: white;
+            border: none;
+            padding: 10px 0;
+            border-radius: 20px;
+            font-size: 20px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        #checkout-btn:hover {
+            text-decoration: underline;
+        }
+
+        #schließen {
+            padding: 10px 0;
+            background-image: linear-gradient(60deg, rgb(128, 0, 32), rgb(10, 37, 64));
+            color: #ffffff;
+            cursor: pointer;
+            border: none;
+            border-radius: 20px;
+            font-size: 20px;
+            width: 100%;
+            font-family: inherit;
+        }
+
+        #schließen:hover {
+            text-decoration: underline;
+        }
+
+        .Kasse {
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 20px;
+            font-family: inherit;
+        }
+
+        .Kasse:hover {
+            text-decoration: underline;
+        }
+
+        #cart-window button {
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+        }
