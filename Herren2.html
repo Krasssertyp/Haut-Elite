@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Herren – Maßanzug</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ka.css">
+</head>
+
+<body>
+
+  <div class="navbar">
+    <img class="logo" src="imgs/logo.jpeg" width="150px" height="150px">
+    <div>
+      <a class="header-links herren" href="Selbst 1.html">Home</a>
+      <a class="header-links herren" href="kontakt.html">Kontakt</a>
+      <button class="header-links button" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <main class="produkt massanfertigung" data-id="9001" data-name="Maßanzug Navy" data-price="0"
+    data-realprice="1299.99">
+
+
+    <!-- LINKER BEREICH: Bilder -->
+    <section class="bilder">
+      <img id="mainImage" class="mainImage" src="imgs/mann mit anzug.jpg">
+      <div class="thumbnails">
+        <img src="imgs/mann mit anzug.jpg">
+        <img src="imgs/anzug1.jpg">
+        <img src="imgs/anzug2.jpg">
+      </div>
+    </section>
+
+    <!-- RECHTER BEREICH: Termin-Anfrage -->
+    <section class="info">
+
+      <h1>Maßanzug – Navy Blau</h1>
+      <p class="preis"><del>1.800€</del> <sup>1.299,99€</sup></p>
+
+      <ul class="features">
+        <li>Feinste italienische Wolle</li>
+        <li>Handgefertigte Details</li>
+        <li>Perfekte Passform nach Maß</li>
+      </ul>
+
+      <div class="termin-anfrage-box">
+
+        <h3>Maßanfertigung anfragen</h3>
+        <p>Vereinbaren Sie einen persönlichen Termin für Ihre Maßanfertigung.</p>
+
+        <!-- Formular -->
+        <form id="terminForm">
+          <input type="text" id="name" placeholder="Ihr Name" required>
+          <input type="email" id="email" placeholder="Ihre E-Mail" required>
+          <textarea id="nachricht" placeholder="Ihre Nachricht" required></textarea>
+
+          <button type="submit" class="termin-button">Termin anfragen</button>
+        </form>
+
+        <!-- Kalender (zuerst versteckt) -->
+        <div id="kalenderBox" style="display:none;">
+          <label>Datum wählen</label>
+          <input type="date" id="terminDatum" required>
+
+          <label>Uhrzeit wählen</label>
+          <input type="time" id="terminZeit" required>
+
+          <button id="terminBestaetigen" class="termin-button">Termin bestätigen</button>
+        </div>
+
+      </div>
+
+
+      <button class="addToCart" style="display:none;">In den Warenkorb</button>
+
+      <h2>Produktbeschreibung</h2>
+      <p>
+        Dieser maßgeschneiderte Anzug wird aus feinster italienischer Wolle gefertigt und
+        in traditioneller Handarbeit vollendet. Perfekte Passform, zeitloses Design und
+        höchste Materialqualität machen ihn zu einem echten Luxusstück.
+      </p>
+    </section>
+  </main>
+
+  <!-- Warenkorb Button -->
+  <button id="cart-button" onclick="toggleCart()">
+    Cart
+    <span id="cart-count">0</span>
+  </button>
+
+  <!-- Warenkorb Popup -->
+  <div id="cart-popup">
+    <div id="cart-popup-header">
+      <h3>Warenkorb</h3>
+    </div>
+    <div id="cart-items"></div>
+    <div id="clear-cart" onclick="clearCart()">
+      Warenkorb leeren<span>Gesamten Warenkorb leeren</span>
+    </div>
+    <div id="cart-total">Summe: 0,00 €</div>
+    <button id="checkout" onclick="checkout()">Zur Kasse</button>
+    <button id="close-cart" onclick="toggleCart()">Schließen</button>
+  </div>
+
+  <footer>
+    <div class="Footer">
+      <a class="Impressum" href="impressum.html">
+        <h5>Impressum</h5>
+      </a>
+      <a class="Kontakt" href="kontakt.html">
+        <h5>Kontakt</h5>
+      </a>
+      <a class="Datenschutz" href="datenschutz.html">
+        <h5>Datenschutz</h5>
+      </a>
+    </div>
+  </footer>
+
+  <script src="cart.js"></script>
+  <script src="produkt.js"></script>
+  <script src="projekt.js"></script>
+
+  <script>
+    // Formular → Kalender
+    document.getElementById("terminForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("terminForm").style.display = "none";
+      document.getElementById("kalenderBox").style.display = "block";
+    });
+
+    // Termin bestätigen
+    document.getElementById("terminBestaetigen").addEventListener("click", function () {
+      let name = document.getElementById("name").value;
+      let email = document.getElementById("email").value;
+      let datum = document.getElementById("terminDatum").value;
+      let zeit = document.getElementById("terminZeit").value;
+
+      if (!datum || !zeit) {
+        // einfach nichts tun, kein Alert mehr
+        return;
+      }
+
+      fetch("https://script.google.com/macros/s/AKfycbxWChOmtAzyL3ZBZOcdtskvxKJJzG6EbdSaLpwu_3aQmDumucUQgiZm6FkVBJN0wr_fNA/exec", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          datum: datum,
+          zeit: zeit
+        })
+      })
+        .then(response => response.text())
+        .then(result => {
+          console.log("Termin gesendet:", result);
+          alert("Ihre Terminanfrage wurde gesendet. Bitte prüfen Sie Ihre E-Mail.");
+        })
+        .catch(error => {
+          console.error("Fehler:", error);
+        });
+
+    });
+  </script>
+
+
+</body>
+
+</html>

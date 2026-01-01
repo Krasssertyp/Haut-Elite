@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Termin bestätigt</title>
+  <script src="cart.js"></script>
+</head>
+<body>
+
+<h1>Ihr Termin wurde bestätigt!</h1>
+
+<script>
+// Produktobjekt für den Maßanzug
+let anzug = {
+  id: 9001,
+  name: "Maßanzug Navy",
+  price: 0,
+  realprice: 1299.99,
+  size: "",
+  color: "",
+  image: "imgs/mann mit anzug.jpg"
+};
+
+// In den Warenkorb legen
+addToCart(anzug);
+
+// Weiterleitung nach 2 Sekunden
+setTimeout(() => {
+  window.location.href = "Herren2.html";
+}, 2000);
+</script>
+
+</body>
+</html>

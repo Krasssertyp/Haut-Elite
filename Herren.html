@@ -1,43 +1,114 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Herren-Kollektion</title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="Selbst-produkt-neu.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Herren – Alpaka Pulli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ka.css">
 </head>
+
 <body>
-    <h1>Alpaka pulli mit Muster</h1>
-<div class="produkte">
-    <img class="Produkt-bilder" src="imgs/Herrenpulli blau.png" alt="">
 
-    <div class="auswahlfelder">
-        
-        <div class="Größe">
-            <label for="Größe">Größe:</label>
-            <select id="Größe" name="Größe">
-                <option class="option" value="S">S</option>
-                <option class="option" value="M">M</option>
-                <option class="option" value="L">L</option>
-                <option class="option" value="XL">XL</option>
-            </select>
-        </div>
-
-        <div class="Farbe">
-            <label for="Farbe">Farbe:</label>
-            <select id="Farbe" name="Farbe">
-                <option class="option" value="Blau">Blau</option>
-                <option class="option" value="Grau">Grau</option>
-                <option class="option" value="Schwarz">Schwarz</option>
-                <option class="option" value="Weiß">Weiß</option>
-            </select>
-        </div>
-
-            <a class="Kasse" href="">Kasse</a>
-            <a class="Warenkorb" href="">Warenkorb</a>
-
+  <div class="navbar">
+    <img class="logo" src="imgs/logo.jpeg" width="150px" height="150px">
+    <div>
+      <a class="header-links herren" href="Selbst 1.html">Home</a>
+      <a class="header-links herren" href="kontakt.html">Kontakt</a>
+      <button class="header-links button" onclick="logout()">Logout</button>
     </div>
-</div>
+  </div>
+
+  <main class="produkt" data-id="2001" data-name="Alpaka Pulli mit Muster" data-price="189.99">
+
+    <section class="bilder">
+      <img id="mainImage" class="mainImage" src="imgs/Herrenpulli-weis-mit-muetze.png">
+      <div class="thumbnails">
+        <img src="imgs/Herrepulli weis puppe.png">
+        <img src="imgs/Herrepulli beige.png">
+        <img src="imgs/Herrenpulli-weis-mit-muetze.png">
+      </div>
+    </section>
+
+    <section class="info">
+      <h1>Alpaka Pulli mit Muster</h1>
+      <p class="preis"><del>270€</del> <sup>189,99€</sup></p>
+
+      <ul class="features">
+        <li>100 % Alpakawolle</li>
+        <li>Handgefertigt</li>
+        <li>Sehr warm & atmungsaktiv</li>
+      </ul>
+
+      <label>Größe</label>
+      <div class="groessen">
+        <button data-size="S">S</button>
+        <button data-size="M">M</button>
+        <button data-size="L">L</button>
+        <button data-size="XL">XL</button>
+      </div>
+
+      <label>Farbe</label>
+      <select class="farbe">
+        <option value="">Bitte wählen</option>
+        <option>Weiß</option>
+        <option>Beige</option>
+        <option>Grau</option>
+      </select>
+
+      <button class="addToCart">In den Warenkorb</button>
+
+      <h2>Produktbeschreibung</h2>
+      <p>
+        Dieser Alpaka-Pulli mit Muster ist aus hochwertiger Alpakawolle gefertigt
+        und bietet außergewöhnlichen Komfort und Wärme.
+      </p>
+    </section>
+  </main>
+
+
+  <!-- Warenkorb Button -->
+  <button id="cart-button" onclick="toggleCart()">
+    Cart
+    <span id="cart-count">0</span>
+  </button>
+
+  <!-- Warenkorb Popup -->
+  <div id="cart-popup">
+    <div id="cart-popup-header">
+      <h3>Warenkorb</h3>
+    </div>
+    <div id="cart-items"></div>
+    <div id="clear-cart" onclick="clearCart()">
+      Warenkorb leeren<span>Gesamten Warenkorb leeren</span>
+    </div>
+    <!-- NEU: Bereich für die Summe -->
+    <div id="cart-total">Summe: 0,00 €</div>
+    <button id="checkout" onclick="checkout()">Zur Kasse</button>
+    <!-- Schließen Button -->
+    <button id="close-cart" onclick="toggleCart()">Schließen</button>
+  </div>
+
+  <footer>
+    <div class="Footer">
+      <a class="Impressum" href="impressum.html">
+        <h5>Impressum</h5>
+      </a>
+      <a class="Kontakt" href="kontakt.html">
+        <h5>Kontakt</h5>
+      </a>
+      <a class="Datenschutz" href="datenschutz.html">
+        <h5>Datenschutz</h5>
+      </a>
+    </div>
+  </footer>
+
+  <script src="cart.js"></script>
+  <script src="produkt.js"></script>
+  <script src="projekt.js"></script>
 </body>
-</html> 
+
+</html>
